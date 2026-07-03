@@ -1,0 +1,86 @@
+{
+  "nav": {
+    "dashboard": "Centro de Control de Misiones",
+    "automation": "Suite de Automatización",
+    "pipeline": "Puerta de Pipeline",
+    "methodology": "Metodología",
+    "status": "Estado del Sistema",
+    "health": "Salud",
+    "active": "ACTIVO",
+    "idle": "INACTIVO"
+  },
+  "hero": {
+    "badge": "Centro de Comando de Ingeniería de Calidad",
+    "title": "Infraestructura de Pruebas Empresariales",
+    "subtitle": "Telemetría en tiempo real, ingeniería del caos y puertas de calidad automatizadas para sistemas críticos.",
+    "cta_primary": "Iniciar Ejecución de Prueba",
+    "cta_secondary": "Ver Pipeline",
+    "stat_passed": "Pruebas Aprobadas",
+    "stat_failed": "Pruebas Fallidas",
+    "stat_health": "Salud del Sistema",
+    "stat_latency": "Latencia P99"
+  },
+  "telemetry": {
+    "title": "Cuadrícula de Telemetría en Vivo",
+    "throughput": "Rendimiento (RPS)",
+    "flakiness": "Índice de Inestabilidad",
+    "latency": "Latencia P99 (ms)",
+    "coverage": "Cobertura de Código",
+    "live": "EN VIVO",
+    "nominal": "NOMINAL",
+    "degraded": "DEGRADADO"
+  },
+  "automation": {
+    "badge": "Motor de Ejecución Paralelizada",
+    "title": "Suite de Automatización de Alto Rendimiento",
+    "subtitle": "Orquestación de pruebas con Playwright en 48 workers paralelos con transmisión de aserciones en tiempo real.",
+    "terminal_title": "Flujo de Ejecución",
+    "helix_title": "Topología de Nodos de Prueba",
+    "passed": "APROBADO",
+    "failed": "FALLIDO",
+    "running": "EN EJECUCIÓN",
+    "workers": "Workers Activos",
+    "suite": "Suite de Pruebas",
+    "duration": "Duración"
+  },
+  "pipeline": {
+    "badge": "Controlador de Puerta DevOps",
+    "title": "Ingeniería del Caos y Puerta de Pipeline",
+    "subtitle": "Inyecta fallos controlados y observa la resiliencia del sistema a través de puertas de calidad automatizadas.",
+    "chaos_title": "Panel de Control del Caos",
+    "pipeline_title": "Canalización Automatizada",
+    "packet_loss": "Pérdida de Paquetes",
+    "jitter": "Jitter de Red",
+    "cpu": "Inanición de CPU",
+    "memory": "Presión de Memoria",
+    "trigger": "Activar Evento de Caos",
+    "reset": "Reiniciar Sistema",
+    "stage_lint": "Lint",
+    "stage_unit": "Pruebas Unitarias",
+    "stage_mutation": "Mutación",
+    "stage_integration": "Integración",
+    "stage_e2e": "Suite E2E",
+    "stage_security": "Escaneo de Seguridad",
+    "passing": "PASANDO",
+    "failing": "FALLANDO",
+    "pending": "PENDIENTE"
+  },
+  "methodology": {
+    "badge": "Registro de Referencia Técnica",
+    "title": "Metodología de Pruebas de Tecnología Profunda",
+    "subtitle": "Fundamentos matemáticos y modelos algorítmicos que sustentan la ingeniería de calidad empresarial.",
+    "mutation_title": "Puntuación de Pruebas de Mutación",
+    "mutation_desc": "La Puntuación de Mutación cuantifica la eficacia de la suite de pruebas midiendo la proporción de mutantes eliminados respecto al total de mutantes generados.",
+    "property_title": "Pruebas Basadas en Propiedades",
+    "property_desc": "Los límites de datos generativos exponen casos extremos que las pruebas basadas en ejemplos pierden al reducir las entradas fallidas a contraejemplos mínimos.",
+    "tags_title": "Stack de Tecnología QA",
+    "formula_ms": "Puntuación de Mutación",
+    "formula_k": "K = Mutantes Eliminados",
+    "formula_d": "D = Total de Mutantes",
+    "learn_more": "Explorar Framework"
+  },
+  "footer": {
+    "tagline": "Construido para ingenieros que tratan la calidad como una propiedad de sistema de primera clase.",
+    "copyright": "Centro de Comando de Ingeniería de Calidad"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "nav": {
+    "dashboard": "Mission Control",
+    "automation": "Automation Suite",
+    "pipeline": "Pipeline Gate",
+    "methodology": "Methodology",
+    "status": "System Status",
+    "health": "Health",
+    "active": "ACTIVE",
+    "idle": "IDLE"
+  },
+  "hero": {
+    "badge": "Quality Engineering Command Center",
+    "title": "Enterprise Testing Infrastructure",
+    "subtitle": "Real-time telemetry, chaos engineering, and automated quality gates for mission-critical systems.",
+    "cta_primary": "Launch Test Run",
+    "cta_secondary": "View Pipeline",
+    "stat_passed": "Tests Passed",
+    "stat_failed": "Tests Failed",
+    "stat_health": "System Health",
+    "stat_latency": "P99 Latency"
+  },
+  "telemetry": {
+    "title": "Live Telemetry Grid",
+    "throughput": "Throughput (RPS)",
+    "flakiness": "Flakiness Index",
+    "latency": "P99 Latency (ms)",
+    "coverage": "Code Coverage",
+    "live": "LIVE",
+    "nominal": "NOMINAL",
+    "degraded": "DEGRADED"
+  },
+  "automation": {
+    "badge": "Parallelized Execution Engine",
+    "title": "High-Throughput Automation Suite",
+    "subtitle": "Playwright-powered test orchestration across 48 parallel workers with real-time assertion streaming.",
+    "terminal_title": "Execution Stream",
+    "helix_title": "Test Node Topology",
+    "passed": "PASSED",
+    "failed": "FAILED",
+    "running": "RUNNING",
+    "workers": "Active Workers",
+    "suite": "Test Suite",
+    "duration": "Duration"
+  },
+  "pipeline": {
+    "badge": "DevOps Gate Controller",
+    "title": "Chaos Engineering & Pipeline Gate",
+    "subtitle": "Inject controlled failures and observe system resilience across automated quality gates.",
+    "chaos_title": "Chaos Control Panel",
+    "pipeline_title": "Automated Pipeline",
+    "packet_loss": "Packet Loss",
+    "jitter": "Network Jitter",
+    "cpu": "CPU Starvation",
+    "memory": "Memory Pressure",
+    "trigger": "Trigger Chaos Event",
+    "reset": "Reset System",
+    "stage_lint": "Lint",
+    "stage_unit": "Unit Tests",
+    "stage_mutation": "Mutation",
+    "stage_integration": "Integration",
+    "stage_e2e": "E2E Suite",
+    "stage_security": "Security Scan",
+    "passing": "PASSING",
+    "failing": "FAILING",
+    "pending": "PENDING"
+  },
+  "methodology": {
+    "badge": "Technical Reference Ledger",
+    "title": "Deep-Tech Testing Methodology",
+    "subtitle": "Mathematical foundations and algorithmic models underpinning enterprise quality engineering.",
+    "mutation_title": "Mutation Testing Score",
+    "mutation_desc": "The Mutation Score quantifies test suite efficacy by measuring the ratio of killed mutants to total generated mutants.",
+    "property_title": "Property-Based Testing",
+    "property_desc": "Generative data boundaries expose edge cases that example-based tests miss by shrinking failing inputs to minimal counterexamples.",
+    "tags_title": "QA Technology Stack",
+    "formula_ms": "Mutation Score",
+    "formula_k": "K = Killed Mutants",
+    "formula_d": "D = Total Mutants",
+    "learn_more": "Explore Framework"
+  },
+  "footer": {
+    "tagline": "Built for engineers who treat quality as a first-class system property.",
+    "copyright": "Quality Engineering Command Center"
+  }
+}
