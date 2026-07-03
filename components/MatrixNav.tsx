@@ -1,18 +1,17 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useTranslations } from "next-intl";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Activity, GitBranch, Terminal, FileCode, Menu, X, Circle } from 'lucide-react';
-import { useMetricsStore } from "@/store/useMetricsStore";
+import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Activity, GitBranch, Terminal, FileCode, Menu, X } from 'lucide-react';
+import { useMetricsStore } from '@/store/useMetricsStore';
 
 const navItems = [
-  { href: "/", icon: Activity, labelKey: "nav.dashboard" },
-  { href: "/automation", icon: Terminal, labelKey: "nav.automation" },
-  { href: "/pipeline", icon: GitBranch, labelKey: "nav.pipeline" },
-  { href: "/methodology", icon: FileCode, labelKey: "nav.methodology" },
+  { href: '/', icon: Activity, label: 'Dashboard' },
+  { href: '/automation', icon: Terminal, label: 'Automation Suite' },
+  { href: '/pipeline', icon: GitBranch, label: 'Pipeline Gate' },
+  { href: '/methodology', icon: FileCode, label: 'Methodology' },
 ];
 
 function MiniSparkCanvas({ data }: { data: number[] }) {
@@ -21,7 +20,7 @@ function MiniSparkCanvas({ data }: { data: number[] }) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     const w = canvas.width;
@@ -33,9 +32,9 @@ function MiniSparkCanvas({ data }: { data: number[] }) {
     const range = max - min || 1;
 
     ctx.beginPath();
-    ctx.strokeStyle = "#10b981";
+    ctx.strokeStyle = '#10b981';
     ctx.lineWidth = 1.5;
-    ctx.shadowColor = "#10b981";
+    ctx.shadowColor = '#10b981';
     ctx.shadowBlur = 4;
 
     data.forEach((val, i) => {
@@ -51,7 +50,6 @@ function MiniSparkCanvas({ data }: { data: number[] }) {
 }
 
 export default function MatrixNav() {
-  const t = useTranslations();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [tick, setTick] = useState(0);
@@ -70,10 +68,110 @@ export default function MatrixNav() {
   );
 
   const healthColor =
-    systemHealth > 70 ? "#10b981" : systemHealth > 40 ? "#f59e0b" : "#ef4444";
+    systemHealth > 70 ? '#10b981' : systemHealth > 40 ? '#f59e0b' : '#ef4444';
+
+  const SidebarContent = () => (
+    <div className="flex flex-col h-full">
+      {/* Logo */}
+      <div className="p-5 border-b border-emerald-500/10">
+        <div className="flex items-center gap-2 mb-1">
+          <span
+            className="w-2 h-2 rounded-full animate-pulse"
+            style={{ background: healthColor }}
+          />
+          <span className="text-xs font-mono text-emerald-400 tracking-widest uppercase">
+            QE Command
+          </span>
+        </div>
+        <div className="text-lg font-bold font-mono text-zinc-100">Center</div>
+        <div className="text-xs text-zinc-600 font-mono mt-0.5">v2.4.1 · PROD</div>
+      </div>
+
+      {/* Nav Links */}
+      <nav className="flex-1 p-3 space-y-1">
+        {navItems.map(({ href, icon: Icon, label }) => {
+          const active = pathname === href;
+          return (
+            <Link
+              key={href}
+              href={href}
+              onClick={() => setOpen(false)}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-mono transition-all duration-200 ${
+                active
+                  ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
+                  : 'text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/60 border border-transparent'
+              }`}
+            >
+              <Icon size={15} />
+              <span>{label}</span>
+              {active && (
+                <span className="ml-auto w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              )}
+            </Link>
+          );
+        })}
+      </nav>
+
+      {/* Live Stats */}
+      <div className="p-4 border-t border-emerald-500/10 space-y-3">
+        <div className="text-xs font-mono text-zinc-600 uppercase tracking-wider mb-2">
+          Runner Telemetry
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-mono text-zinc-500">CPU</span>
+            <MiniSparkCanvas data={cpuData} />
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-mono text-zinc-500">RAM</span>
+            <MiniSparkCanvas data={ramData} />
+          </div>
+        </div>
+
+        <div className="pt-2 border-t border-zinc-800">
+          <div className="flex justify-between text-xs font-mono mb-1">
+            <span className="text-zinc-500">Health</span>
+            <span style={{ color: healthColor }}>{systemHealth}%</span>
+          </div>
+          <div className="w-full h-1 bg-zinc-800 rounded-full overflow-hidden">
+            <div
+              className="h-full rounded-full transition-all duration-700"
+              style={{ width: `${systemHealth}%`, background: healthColor }}
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2 pt-1">
+          <div className="bg-zinc-900 rounded-lg p-2 border border-zinc-800">
+            <div className="text-xs text-zinc-600 font-mono">Passed</div>
+            <div className="text-sm font-bold font-mono text-emerald-400">
+              {passedCount.toLocaleString('en-US')}
+            </div>
+          </div>
+          <div className="bg-zinc-900 rounded-lg p-2 border border-zinc-800">
+            <div className="text-xs text-zinc-600 font-mono">Failed</div>
+            <div className="text-sm font-bold font-mono text-red-400">{failedCount}</div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 pt-1">
+          <span
+            className={`w-1.5 h-1.5 rounded-full ${
+              activeTestRun ? 'bg-emerald-400 animate-pulse' : 'bg-zinc-600'
+            }`}
+          />
+          <span className="text-xs font-mono text-zinc-500">
+            {activeTestRun ? 'Test run active' : 'Idle'}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <>
+      {/* Mobile toggle */}
       <button
         onClick={() => setOpen(!open)}
         className="fixed top-4 left-4 z-50 md:hidden p-2 rounded-lg bg-zinc-900 border border-white/10 text-emerald-400"
@@ -81,144 +179,39 @@ export default function MatrixNav() {
         {open ? <X size={18} /> : <Menu size={18} />}
       </button>
 
+      {/* Mobile drawer */}
+      <AnimatePresence>
+        {open && (
+          <motion.aside
+            key="mobile-nav"
+            initial={{ x: -280 }}
+            animate={{ x: 0 }}
+            exit={{ x: -280 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            className="fixed left-0 top-0 h-full w-64 z-40 md:hidden"
+            style={{
+              background: 'linear-gradient(180deg, #0a0a0f 0%, #050508 100%)',
+              borderRight: '1px solid rgba(16,185,129,0.15)',
+            }}
+          >
+            <SidebarContent />
+          </motion.aside>
+        )}
+      </AnimatePresence>
+
+      {/* Desktop sidebar */}
       <motion.aside
         initial={{ x: -280 }}
         animate={{ x: 0 }}
+        transition={{ type: 'spring', stiffness: 120, damping: 20 }}
         className="fixed left-0 top-0 h-full w-64 z-40 hidden md:flex flex-col"
         style={{
-          background: "linear-gradient(180deg, #0a0a0f 0%, #050508 100%)",
-          borderRight: "1px solid rgba(16,185,129,0.15)",
+          background: 'linear-gradient(180deg, #0a0a0f 0%, #050508 100%)',
+          borderRight: '1px solid rgba(16,185,129,0.15)',
         }}
       >
-        <div
-          className="absolute inset-0 pointer-events-none opacity-[0.03]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(16,185,129,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(16,185,129,0.8) 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
-
-        <div className="relative px-5 pt-6 pb-4 border-b border-white/5">
-          <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-md bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center">
-              <Activity size={14} className="text-emerald-400" />
-            </div>
-            <div>
-              <p className="text-[11px] font-mono text-emerald-400 tracking-widest uppercase">
-                QE Command
-              </p>
-              <p className="text-[9px] font-mono text-zinc-600 tracking-wider">
-                v4.2.1-enterprise
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <nav className="relative flex-1 px-3 py-4 space-y-1">
-          {navItems.map(({ href, icon: Icon, labelKey }) => {
-            const active = pathname === href;
-            return (
-              <Link key={href} href={href}>
-                <motion.div
-                  whileHover={{ x: 4 }}
-                  transition={{ type: "spring", stiffness: 100, damping: 15 }}
-                  className={
-                    "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-mono transition-all duration-200 " +
-                    (active
-                      ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-400"
-                      : "text-zinc-500 hover:text-zinc-300 hover:bg-white/5 border border-transparent")
-                  }
-                >
-                  <Icon size={15} />
-                  <span className="tracking-wide text-[12px]">{t(labelKey)}</span>
-                  {active && (
-                    <motion.div
-                      layoutId="nav-indicator"
-                      className="ml-auto w-1.5 h-1.5 rounded-full bg-emerald-400"
-                    />
-                  )}
-                </motion.div>
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="relative px-4 pb-5 space-y-3 border-t border-white/5 pt-4">
-          <p className="text-[9px] font-mono text-zinc-600 tracking-widest uppercase mb-2">
-            Runner Telemetry
-          </p>
-
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono text-zinc-500">CPU</span>
-              <MiniSparkCanvas data={cpuData} />
-              <span className="text-[10px] font-mono text-emerald-400 w-8 text-right">
-                {cpuData[cpuData.length - 1]}%
-              </span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono text-zinc-500">RAM</span>
-              <MiniSparkCanvas data={ramData} />
-              <span className="text-[10px] font-mono text-cyan-400 w-8 text-right">
-                {ramData[ramData.length - 1]}%
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-3 p-2.5 rounded-lg bg-black/40 border border-white/5">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[9px] font-mono text-zinc-600 uppercase tracking-widest">
-                System Health
-              </span>
-              <span
-                className="text-[10px] font-mono font-bold"
-                style={{ color: healthColor }}
-              >
-                {systemHealth}%
-              </span>
-            </div>
-            <div className="h-1 bg-zinc-800 rounded-full overflow-hidden">
-              <motion.div
-                className="h-full rounded-full"
-                style={{ backgroundColor: healthColor }}
-                animate={{ width: systemHealth + "%" }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-              />
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 mt-2">
-            <Circle
-              size={6}
-              className={
-                activeTestRun
-                  ? "text-emerald-400 fill-emerald-400"
-                  : "text-zinc-600 fill-zinc-600"
-              }
-            />
-            <span className="text-[9px] font-mono text-zinc-500 tracking-widest uppercase">
-              {activeTestRun ? t("nav.active") : t("nav.idle")}
-            </span>
-            <span className="ml-auto text-[9px] font-mono text-zinc-600">
-              {passedCount.toLocaleString("en-US")} /{" "}
-              {(passedCount + failedCount).toLocaleString("en-US")}
-            </span>
-          </div>
-        </div>
+        <SidebarContent />
       </motion.aside>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-30 bg-black/60 md:hidden"
-            onClick={() => setOpen(false)}
-          />
-        )}
-      </AnimatePresence>
     </>
   );
 }

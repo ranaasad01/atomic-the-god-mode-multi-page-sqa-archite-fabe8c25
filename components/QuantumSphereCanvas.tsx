@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { useEffect, useRef } from "react";
-import { useMetricsStore } from "@/store/useMetricsStore";
+import { useEffect, useRef } from 'react';
+import { useMetricsStore } from '@/store/useMetricsStore';
 
 export default function QuantumSphereCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -11,8 +11,19 @@ export default function QuantumSphereCanvas() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext('2d');
     if (!ctx) return;
+
+    // Sync canvas resolution to display size
+    const sync = () => {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width || 400;
+      canvas.height = rect.height || 400;
+    };
+    sync();
+
+    const ro = new ResizeObserver(sync);
+    ro.observe(canvas);
 
     let t = 0;
     const POINTS = 320;
@@ -31,7 +42,7 @@ export default function QuantumSphereCanvas() {
         p99Latency.length > 0
           ? p99Latency.reduce((a, b) => a + b, 0) / p99Latency.length
           : 50;
-      const chaos = chaosLevel / 100;
+      const chaos = (chaosLevel ?? 0) / 100;
       const warpFactor = (avgLatency / 100) * chaos * 0.4;
 
       for (let i = 0; i < POINTS; i++) {
@@ -56,24 +67,25 @@ export default function QuantumSphereCanvas() {
 
         ctx.beginPath();
         ctx.arc(x, y, size, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(" + r_c + "," + g_c + "," + b_c + "," + alpha + ")";
+        ctx.fillStyle = `rgba(${r_c},${g_c},${b_c},${alpha})`;
         ctx.fill();
 
         if (chaos > 0.3 && i % 8 === 0) {
-          ctx.beginPath();
           const nx = cx + (r + 8) * Math.sin(phi) * Math.cos(theta + t * 0.3);
           const ny = cy + (r + 8) * Math.sin(phi) * Math.sin(theta + t * 0.3) * 0.55;
+          ctx.beginPath();
           ctx.moveTo(x, y);
           ctx.lineTo(nx, ny);
-          ctx.strokeStyle = "rgba(239,68,68," + (chaos * 0.3) + ")";
+          ctx.strokeStyle = `rgba(239,68,68,${chaos * 0.3})`;
           ctx.lineWidth = 0.5;
           ctx.stroke();
         }
       }
 
+      // Core glow
       const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.6);
-      gradient.addColorStop(0, "rgba(16,185,129,0.04)");
-      gradient.addColorStop(1, "rgba(16,185,129,0)");
+      gradient.addColorStop(0, 'rgba(16,185,129,0.06)');
+      gradient.addColorStop(1, 'rgba(16,185,129,0)');
       ctx.beginPath();
       ctx.arc(cx, cy, R * 0.6, 0, Math.PI * 2);
       ctx.fillStyle = gradient;
@@ -84,16 +96,19 @@ export default function QuantumSphereCanvas() {
     }
 
     animRef.current = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(animRef.current);
+    return () => {
+      cancelAnimationFrame(animRef.current);
+      ro.disconnect();
+    };
   }, [p99Latency, systemHealth, chaosLevel]);
 
   return (
-    <canvas
-      ref={canvasRef}
-      width={480}
-      height={480}
-      className="w-full h-full max-w-[480px] max-h-[480px]"
-      style={{ filter: "drop-shadow(0 0 32px rgba(16,185,129,0.2))" }}
-    />
+    <div className="relative w-full" style={{ minHeight: '380px', height: '100%' }}>
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full"
+        style={{ display: 'block' }}
+      />
+    </div>
   );
 }

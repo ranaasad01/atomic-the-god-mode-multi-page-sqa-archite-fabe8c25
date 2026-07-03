@@ -1,43 +1,20 @@
-"use client";
+'use client';
 
-import { NextIntlClientProvider } from "next-intl";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import en from "@/messages/en.json";
-import es from "@/messages/es.json";
+import { NextIntlClientProvider } from 'next-intl';
+import { ReactNode, useEffect, useState } from 'react';
 
-const MESSAGES: Record<string, Record<string, unknown>> = { en, es };
-const DEFAULT_LOCALE = process.env.NEXT_PUBLIC_DEFAULT_LOCALE || "en";
-const LOCALES = (process.env.NEXT_PUBLIC_LOCALES || "en,es")
-  .split(",").map((s) => s.trim()).filter(Boolean);
+export default function LocaleProvider({ children }: { children?: ReactNode }) {
+  const [messages, setMessages] = useState<Record<string, string>>({});
 
-type Ctx = { locale: string; setLocale: (l: string) => void; locales: string[] };
-const LocaleCtx = createContext<Ctx>({ locale: DEFAULT_LOCALE, setLocale: () => {}, locales: LOCALES });
-export const useSiteLocale = () => useContext(LocaleCtx);
-
-export default function LocaleProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState(DEFAULT_LOCALE);
   useEffect(() => {
-    try {
-      const s = localStorage.getItem("site_locale");
-      if (s && LOCALES.includes(s)) setLocaleState(s);
-    } catch {}
+    import('@/messages/en.json')
+      .then((mod) => setMessages(mod.default as Record<string, string>))
+      .catch(() => setMessages({}));
   }, []);
-  const setLocale = (l: string) => {
-    setLocaleState(l);
-    try { localStorage.setItem("site_locale", l); } catch {}
-  };
-  const messages = MESSAGES[locale] || MESSAGES[DEFAULT_LOCALE] || {};
+
   return (
-    <LocaleCtx.Provider value={{ locale, setLocale, locales: LOCALES }}>
-      <NextIntlClientProvider
-        locale={locale}
-        messages={messages}
-        timeZone="UTC"
-        onError={() => {}}
-        getMessageFallback={({ key }) => key.split(".").pop() || key}
-      >
-        {children}
-      </NextIntlClientProvider>
-    </LocaleCtx.Provider>
+    <NextIntlClientProvider locale="en" messages={messages}>
+      {children}
+    </NextIntlClientProvider>
   );
 }
